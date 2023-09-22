@@ -56,6 +56,7 @@ env_datasets <- sdmpredictors::list_datasets(terrestrial = FALSE, marine = TRUE)
 layercodes <- c("BO_sstmean", "BO_bathymean", "BO22_ph", "BO2_dissoxmean_bdmean", "BO2_salinitymean_ss", "BO2_chlomean_ss", "BO21_nitratemean_ss")
 env <- sdmpredictors::load_layers(layercodes, rasterstack = TRUE)
 env.crop <- raster::crop(env, raster::extent(extent_polygon))
+plot(env.crop)
 
 # Convert to a stars object
 env.stars <- stars::st_as_stars(env.crop) # convert to stars object
@@ -69,4 +70,5 @@ env.occ <- stars::st_extract(env.stars, sf::st_coordinates(sf.occ)) %>%
 fil <- here::here("data", "env_occurrence.csv")
 write.csv(env.occ, file = fil, row.names = FALSE)
 
+#get absence data
 
